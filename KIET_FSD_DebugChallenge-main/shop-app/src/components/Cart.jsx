@@ -1,6 +1,7 @@
 import React from 'react';
 
 export default function Cart({ items, onRemove, onClose, onUpdateQty }) {
+  // FIX: Bug 6 - Corrected total calculation to multiply price by qty instead of always adding 0
   const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   return (
@@ -30,6 +31,7 @@ export default function Cart({ items, onRemove, onClose, onUpdateQty }) {
                       <button
                         className="qty-btn"
                         onClick={() => onUpdateQty(item.id, item.qty - 1)}
+                        // FIX: Bug 7 - Added disabled attribute to prevent quantity from dropping to 0 or below
                         disabled={item.qty <= 1}
                       >−</button>
                       <span className="qty-value">{item.qty}</span>

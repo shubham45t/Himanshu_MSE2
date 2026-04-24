@@ -19,7 +19,9 @@ export default function App() {
       const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.category.toLowerCase().includes(searchQuery.toLowerCase());
+      // FIX: Bug 1 - Changed > and < to >= and <= to inclusive price range boundaries
       const matchPrice = p.price >= priceRange.min && p.price <= priceRange.max;
+      // FIX: Bug 2 - Fixed condition to correctly match 'All' and specific categories
       const matchCategory = category === 'All' || p.category === category;
       return matchSearch && matchPrice && matchCategory;
     });
@@ -44,6 +46,7 @@ export default function App() {
   }
 
   function removeFromCart(id) {
+    // FIX: Bug 3 - Changed condition to keep items where i.id !== id (previously it kept only the deleted item)
     setCartItems(prev => prev.filter(i => i.id !== id));
   }
 
@@ -52,6 +55,7 @@ export default function App() {
     setCartItems(prev => prev.map(i => i.id === id ? { ...i, qty } : i));
   }
 
+  // FIX: Bug 4 - Calculated cartCount by summing up quantities (previously it returned 0)
   const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
   const cartItemIds = new Set(cartItems.map(i => i.id));
 
@@ -89,6 +93,7 @@ export default function App() {
                   key={product.id}
                   product={product}
                   onAddToCart={addToCart}
+                  // FIX: Bug 5 - Passed inCart prop correctly by checking if product.id exists in cartItemIds
                   inCart={cartItemIds.has(product.id)}
                 />
               ))}

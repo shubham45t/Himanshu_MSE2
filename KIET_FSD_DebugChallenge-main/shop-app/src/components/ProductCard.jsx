@@ -4,6 +4,7 @@ function StarRating({ rating }) {
   return (
     <div className="stars">
       {[1, 2, 3, 4, 5].map(star => (
+        // FIX: Bug 9 - Changed from Math.floor(rating) to Math.round(rating) to correctly show half-star ratings rounded up
         <span key={star} className={star <= Math.round(rating) ? 'star filled' : 'star'}>★</span>
       ))}
       <span className="rating-value">({rating})</span>
